@@ -1306,3 +1306,103 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-display); font-weight: 700; lin
   .footer-grid { grid-template-columns: 1fr; }
   .footer-bottom { flex-direction: column; text-align: center; }
 }
+
+/* ---- 25. Social Proof Popup ---- */
+#social-proof-container {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  pointer-events: none;
+}
+.social-proof-popup {
+  position: relative;
+  background: rgba(26,26,46,0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(108,71,255,0.4);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  width: 320px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4), 0 0 20px rgba(108,71,255,0.15);
+  transform: translateX(-120%);
+  opacity: 0;
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: auto;
+}
+.social-proof-popup.show {
+  transform: translateX(0);
+  opacity: 1;
+}
+.social-proof-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.social-proof-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #fff;
+}
+.social-proof-stars {
+  color: var(--accent);
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+}
+.social-proof-message {
+  font-size: 0.88rem;
+  color: var(--text);
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+.social-proof-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+}
+.social-proof-time {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-muted);
+}
+.social-proof-verified {
+  color: var(--success);
+  font-weight: 600;
+}
+.social-proof-close {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  color: var(--text-faint);
+  font-size: 1.2rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.social-proof-close:hover {
+  color: #fff;
+}
+@media (max-width: 480px) {
+  #social-proof-container {
+    bottom: unset;
+    top: 24px;
+    left: 16px;
+    right: 16px;
+  }
+  .social-proof-popup {
+    width: 100%;
+    transform: translateY(-120%);
+  }
+  .social-proof-popup.show {
+    transform: translateY(0);
+  }
+}
+
