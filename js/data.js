@@ -1,93 +1,93 @@
 /**
- * Checkit - Sample Data Store
- * ?�품, 카테고리 ?�플 ?�이??(?�중???�제 ?�이?�로 교체?�면 ?�니??
+ * YASU - Sample Data Store
+ * 상품, 카테고리 샘플 데이터 (나중에 실제 데이터로 교체하면 됩니다)
  */
 
-// ?�?�?� 카테고리 ?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�
+// ─── 카테고리 ───────────────────────────────────────────────
 const CATEGORIES = [
-  { id: 'all',   name: '?�체',    icon: '?���?, count: 0 },
-  { id: 'cat1',  name: '카테고리1', icon: '?��', count: 0 },
-  { id: 'cat2',  name: '카테고리2', icon: '?��', count: 0 },
-  { id: 'cat3',  name: '카테고리3', icon: '??, count: 0 },
-  { id: 'cat4',  name: '카테고리4', icon: '?��', count: 0 },
+  { id: 'all',   name: '전체',    icon: '🛍️', count: 0 },
+  { id: 'cat1',  name: '카테고리1', icon: '📦', count: 0 },
+  { id: 'cat2',  name: '카테고리2', icon: '🎁', count: 0 },
+  { id: 'cat3',  name: '카테고리3', icon: '✨', count: 0 },
+  { id: 'cat4',  name: '카테고리4', icon: '🌟', count: 0 },
 ];
 
-// ?�?�?� ?�품 ?�이???�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�
+// ─── 상품 데이터 ─────────────────────────────────────────────
 // badge: 'new' | 'best' | 'sale' | null
-// ?�품??추�???????배열??객체�?추�??�세??
+// 상품을 추가할 때 이 배열에 객체를 추가하세요.
 const PRODUCTS = [
   {
     id: 1,
-    name: '?�품 ?�름???�력?�세??,
+    name: '상품 이름을 입력하세요',
     category: 'cat1',
     categoryName: '카테고리1',
     price: 29900,
-    originalPrice: null,   // ?�인 ??가�?(?�으�?null)
-    description: '?�품???�???�세???�명???�력?�세?? ?�재, ?�징, ?�용방법 ??고객??궁금?�할 ?�용???�어주세??',
-    images: [],            // ?��?지 URL 배열 (?�으�??�모지 ?�시)
-    emoji: '?��',           // ?��?지 ?�을 ???��??�모지
+    originalPrice: null,   // 할인 전 가격 (없으면 null)
+    description: '상품에 대한 자세한 설명을 입력하세요. 소재, 특징, 사용방법 등 고객이 궁금해할 내용을 적어주세요.',
+    images: [],            // 이미지 URL 배열 (없으면 이모지 표시)
+    emoji: '📦',           // 이미지 없을 때 대체 이모지
     badge: 'new',          // 'new' | 'best' | 'sale' | null
     rating: 4.5,
     reviewCount: 0,
     reviews: [],
     stock: 99,
-    tags: ['?�상??],
+    tags: ['신상품'],
     isFeatured: true,
     isNew: true,
     options: {
-      // ?? color: ['블랙', '?�이??, '그레??], size: ['S', 'M', 'L']
+      // 예: color: ['블랙', '화이트', '그레이'], size: ['S', 'M', 'L']
     },
   },
   {
     id: 2,
-    name: '?�품 2�?,
+    name: '상품 2번',
     category: 'cat2',
     categoryName: '카테고리2',
     price: 49900,
     originalPrice: 69000,
-    description: '??번째 ?�품 ?�명?�니??',
+    description: '두 번째 상품 설명입니다.',
     images: [],
-    emoji: '?��',
+    emoji: '🎁',
     badge: 'sale',
     rating: 4.8,
     reviewCount: 0,
     reviews: [],
     stock: 50,
-    tags: ['?�인', '베스??],
+    tags: ['할인', '베스트'],
     isFeatured: true,
     isNew: false,
     options: {},
   },
   {
     id: 3,
-    name: '?�품 3�?,
+    name: '상품 3번',
     category: 'cat3',
     categoryName: '카테고리3',
     price: 19900,
     originalPrice: null,
-    description: '??번째 ?�품 ?�명?�니??',
+    description: '세 번째 상품 설명입니다.',
     images: [],
-    emoji: '??,
+    emoji: '✨',
     badge: 'best',
     rating: 4.3,
     reviewCount: 0,
     reviews: [],
     stock: 30,
-    tags: ['?�기'],
+    tags: ['인기'],
     isFeatured: true,
     isNew: true,
     options: {},
   },
   {
     id: 4,
-    name: '?�품 4�?,
+    name: '상품 4번',
     category: 'cat1',
     categoryName: '카테고리1',
     price: 89000,
     originalPrice: null,
-    description: '??번째 ?�품 ?�명?�니??',
+    description: '네 번째 상품 설명입니다.',
     images: [],
-    emoji: '?��',
+    emoji: '🌟',
     badge: null,
     rating: 4.0,
     reviewCount: 0,
@@ -100,7 +100,7 @@ const PRODUCTS = [
   },
 ];
 
-// ?�?�?� 카운???�데?�트 ?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�
+// ─── 카운트 업데이트 ──────────────────────────────────────────
 CATEGORIES.forEach(cat => {
   if (cat.id === 'all') {
     cat.count = PRODUCTS.length;
@@ -109,7 +109,7 @@ CATEGORIES.forEach(cat => {
   }
 });
 
-// ?�?�?� Helper Functions ?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�?�
+// ─── Helper Functions ─────────────────────────────────────────
 function getProductById(id) {
   return PRODUCTS.find(p => p.id === parseInt(id));
 }
@@ -129,7 +129,7 @@ function getRelatedProducts(product, limit = 4) {
 }
 
 function formatPrice(price) {
-  return '?? + price.toLocaleString('ko-KR');
+  return '₩' + price.toLocaleString('ko-KR');
 }
 
 function getDiscountPercent(original, sale) {
@@ -141,5 +141,5 @@ function renderStars(rating, size = 'sm') {
   const full = Math.floor(rating);
   const half = rating % 1 >= 0.5 ? 1 : 0;
   const empty = 5 - full - half;
-  return '??.repeat(full) + (half ? '½' : '') + '??.repeat(empty);
+  return '★'.repeat(full) + (half ? '½' : '') + '☆'.repeat(empty);
 }

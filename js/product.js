@@ -1,5 +1,5 @@
 /**
- * Checkit - Product Detail Page
+ * YASU - Product Detail Page
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -10,19 +10,19 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!product) {
     document.getElementById('productDetailLayout').innerHTML = `
       <div style="text-align:center;padding:80px 0;grid-column:1/-1">
-        <div style="font-size:4rem;margin-bottom:20px">?˜•</div>
-        <h2>?í’ˆ??ì°¾ì„ ???†ìŠµ?ˆë‹¤</h2>
-        <a href="shop.html" class="btn btn-primary" style="margin-top:24px">?¼í•‘ ê³„ì†?˜ê¸°</a>
+        <div style="font-size:4rem;margin-bottom:20px">ğŸ˜•</div>
+        <h2>ìƒí’ˆì„ ì°¾ì„ ìˆ˜ ì—†ìŠµë‹ˆë‹¤</h2>
+        <a href="shop.html" class="btn btn-primary" style="margin-top:24px">ì‡¼í•‘ ê³„ì†í•˜ê¸°</a>
       </div>`;
     return;
   }
 
   // Page title
-  document.title = `${product.name} ??Checkit`;
+  document.title = `${product.name} â€” YASU`;
   const breadcrumb = document.getElementById('productBreadcrumb');
   if (breadcrumb) breadcrumb.textContent = product.name;
 
-  // ?€?€?€ Render Detail Layout ?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€
+  // â”€â”€â”€ Render Detail Layout â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   let selectedQty = 1;
   let selectedOptions = {};
 
@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const thumbHtml = product.images && product.images.length > 1
     ? product.images.map((src, i) => `
         <div class="gallery-thumb ${i === 0 ? 'active' : ''}" data-index="${i}">
-          <img src="${src}" alt="?´ë?ì§€ ${i + 1}" />
+          <img src="${src}" alt="ì´ë¯¸ì§€ ${i + 1}" />
         </div>`).join('')
     : `<div class="gallery-thumb active"><span style="font-size:1.5rem">${product.emoji}</span></div>`;
 
@@ -62,29 +62,29 @@ document.addEventListener('DOMContentLoaded', () => {
       <span class="product-detail-category">${product.categoryName}</span>
       <h1 class="product-detail-name">${product.name}</h1>
       <div class="product-detail-rating">
-        <span class="stars" style="font-size:1rem">${'??.repeat(Math.round(product.rating))}</span>
-        <span style="font-size:0.85rem;color:var(--text-muted)">${product.rating} (${product.reviewCount}ê°?êµ¬ë§¤ ?„ê¸°)</span>
+        <span class="stars" style="font-size:1rem">${'â˜…'.repeat(Math.round(product.rating))}</span>
+        <span style="font-size:0.85rem;color:var(--text-muted)">${product.rating} (${product.reviewCount}ê°œ êµ¬ë§¤ í›„ê¸°)</span>
       </div>
       <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap">${priceHtml}</div>
       <p class="product-detail-desc">${product.description}</p>
       ${optionHtml}
       <div class="qty-row">
-        <span class="option-label">?˜ëŸ‰</span>
+        <span class="option-label">ìˆ˜ëŸ‰</span>
         <div class="qty-ctrl">
-          <button class="qty-btn" id="qtyMinus">??/button>
+          <button class="qty-btn" id="qtyMinus">âˆ’</button>
           <span class="qty-num" id="qtyNum">1</span>
           <button class="qty-btn" id="qtyPlus">+</button>
         </div>
       </div>
       <div class="product-cta">
         <button class="btn btn-primary btn-lg" id="addToCartBtn">
-          ?›’ ?¥ë°”êµ¬ë‹ˆ ?´ê¸°
+          ğŸ›’ ì¥ë°”êµ¬ë‹ˆ ë‹´ê¸°
         </button>
         <button class="btn btn-ghost btn-lg" id="buyNowBtn">ë°”ë¡œ êµ¬ë§¤</button>
       </div>
       <div style="font-size:0.82rem;color:var(--text-faint);display:flex;gap:20px;flex-wrap:wrap;padding-top:8px">
-        <span>?¬ê³ : ${product.stock > 0 ? `${product.stock}ê°??¨ìŒ` : '?ˆì ˆ'}</span>
-        <span>ë¬´ë£Œ ë°˜í’ˆ 30???´ë‚´</span>
+        <span>ì¬ê³ : ${product.stock > 0 ? `${product.stock}ê°œ ë‚¨ìŒ` : 'í’ˆì ˆ'}</span>
+        <span>ë¬´ë£Œ ë°˜í’ˆ 30ì¼ ì´ë‚´</span>
       </div>
     </div>
   `;
@@ -126,7 +126,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Add to cart
   document.getElementById('addToCartBtn')?.addEventListener('click', () => {
     Cart.add(product.id, selectedQty, selectedOptions);
-    showToast(`?›’ ${product.name}??ë¥? ?¥ë°”êµ¬ë‹ˆ???´ì•˜?µë‹ˆ??`);
+    showToast(`ğŸ›’ ${product.name}ì„(ë¥¼) ì¥ë°”êµ¬ë‹ˆì— ë‹´ì•˜ìŠµë‹ˆë‹¤!`);
   });
 
   // Buy now
@@ -135,7 +135,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.location.href = 'cart.html';
   });
 
-  // ?€?€?€ Reviews ?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€
+  // â”€â”€â”€ Reviews â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   const reviewCount = document.getElementById('reviewCount');
   const reviewTotal = document.getElementById('reviewTotal');
   const avgScore = document.getElementById('avgScore');
@@ -149,7 +149,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const avg = reviews.length ? (reviews.reduce((s, r) => s + r.rating, 0) / reviews.length).toFixed(1) : '0.0';
       avgScore.textContent = avg;
     }
-    if (avgStars) avgStars.textContent = reviews.length ? '??.repeat(Math.round(parseFloat(avgScore.textContent))) : '?†â˜†?†â˜†??;
+    if (avgStars) avgStars.textContent = reviews.length ? 'â˜…'.repeat(Math.round(parseFloat(avgScore.textContent))) : 'â˜†â˜†â˜†â˜†â˜†';
 
     const list = document.getElementById('reviewsList');
     if (list) {
@@ -157,12 +157,12 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="review-item">
           <div class="review-header">
             <span class="reviewer-name">${r.name}</span>
-            <span class="stars" style="font-size:0.9rem">${'??.repeat(r.rating)}</span>
+            <span class="stars" style="font-size:0.9rem">${'â˜…'.repeat(r.rating)}</span>
             <span class="review-date">${r.date}</span>
           </div>
           <p class="review-text">${r.text}</p>
         </div>`).join('')
-        : '<p style="color:var(--text-faint);text-align:center;padding:32px">?„ì§ ë¦¬ë·°ê°€ ?†ìŠµ?ˆë‹¤. ì²?ë¦¬ë·°ë¥??¨ê²¨ë³´ì„¸??</p>';
+        : '<p style="color:var(--text-faint);text-align:center;padding:32px">ì•„ì§ ë¦¬ë·°ê°€ ì—†ìŠµë‹ˆë‹¤. ì²« ë¦¬ë·°ë¥¼ ë‚¨ê²¨ë³´ì„¸ìš”!</p>';
     }
   }
 
@@ -190,7 +190,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Review form
   document.getElementById('reviewForm')?.addEventListener('submit', e => {
     e.preventDefault();
-    const name = document.getElementById('reviewName').value.trim() || '?µëª…';
+    const name = document.getElementById('reviewName').value.trim() || 'ìµëª…';
     const text = document.getElementById('reviewText').value.trim();
     if (!text) return;
     const review = {
@@ -205,10 +205,10 @@ document.addEventListener('DOMContentLoaded', () => {
     e.target.reset();
     selectedRating = 5;
     if (starRating) starRating.querySelectorAll('span').forEach(s => s.style.color = 'var(--accent)');
-    showToast('??ë¦¬ë·°ê°€ ?±ë¡?˜ì—ˆ?µë‹ˆ??');
+    showToast('âœ… ë¦¬ë·°ê°€ ë“±ë¡ë˜ì—ˆìŠµë‹ˆë‹¤!');
   });
 
-  // ?€?€?€ Tabs ?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€
+  // â”€â”€â”€ Tabs â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -222,7 +222,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const descEl = document.getElementById('productDescription');
   if (descEl) descEl.innerHTML = `<p>${product.description}</p>`;
 
-  // ?€?€?€ Related Products ?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€
+  // â”€â”€â”€ Related Products â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   const relatedGrid = document.getElementById('relatedGrid');
   if (relatedGrid) {
     const related = getRelatedProducts(product, 4);
@@ -238,11 +238,11 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="product-price-row"><span class="product-price">${formatPrice(p.price)}</span></div>
             <div class="product-actions">
               <a href="product.html?id=${p.id}" class="btn btn-ghost btn-sm">ë³´ê¸°</a>
-              <button class="btn btn-primary btn-sm" onclick="Cart.add(${p.id},1);showToast('?›’ ?´ì•˜?µë‹ˆ??')">?´ê¸°</button>
+              <button class="btn btn-primary btn-sm" onclick="Cart.add(${p.id},1);showToast('ğŸ›’ ë‹´ì•˜ìŠµë‹ˆë‹¤!')">ë‹´ê¸°</button>
             </div>
           </div>
         </div>`).join('')
-      : '<p style="color:var(--text-faint);text-align:center;padding:40px;grid-column:1/-1">ê´€???í’ˆ???†ìŠµ?ˆë‹¤.</p>';
+      : '<p style="color:var(--text-faint);text-align:center;padding:40px;grid-column:1/-1">ê´€ë ¨ ìƒí’ˆì´ ì—†ìŠµë‹ˆë‹¤.</p>';
 
     setTimeout(() => {
       relatedGrid.querySelectorAll('.reveal').forEach((el, i) => {

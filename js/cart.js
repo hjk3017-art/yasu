@@ -1,9 +1,10 @@
 /**
- * Checkit - Cart Module
- * localStorage ê¸°ë°˜ ?¥ë°”êµ¬ë‹ˆ ê´€ë¦? */
+ * YASU - Cart Module
+ * localStorage ê¸°ë°˜ ì¥ë°”êµ¬ë‹ˆ ê´€ë¦¬
+ */
 
 const Cart = (() => {
-  const CART_KEY = 'checkit_cart';
+  const CART_KEY = 'yasu_cart';
 
   function getAll() {
     try {
@@ -81,7 +82,7 @@ const Cart = (() => {
   return { getAll, add, remove, updateQty, clear, getTotalItems, getSubtotal, updateCartBadge };
 })();
 
-// ?€?€?€ Toast ?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€
+// â”€â”€â”€ Toast â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 function showToast(message, type = 'success', duration = 2800) {
   const toast = document.getElementById('toast');
   if (!toast) return;
@@ -93,7 +94,7 @@ function showToast(message, type = 'success', duration = 2800) {
   }, duration);
 }
 
-// ?€?€?€ ê³µí†µ Header & Nav ë¡œì§ ?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€
+// â”€â”€â”€ ê³µí†µ Header & Nav ë¡œì§ â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 document.addEventListener('DOMContentLoaded', () => {
   // Cart badge
   Cart.updateCartBadge();
@@ -151,7 +152,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (form) {
     form.addEventListener('submit', e => {
       e.preventDefault();
-      showToast('?‰ ?´ìŠ¤?ˆí„° êµ¬ë…???„ë£Œ?˜ì—ˆ?µë‹ˆ??');
+      showToast('ğŸ‰ ë‰´ìŠ¤ë ˆí„° êµ¬ë…ì´ ì™„ë£Œë˜ì—ˆìŠµë‹ˆë‹¤!');
       form.reset();
     });
   }

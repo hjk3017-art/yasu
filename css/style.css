@@ -1,5 +1,5 @@
 /* =====================================================
-   Checkit ??Design System & Global Styles
+   YASU — Design System & Global Styles
    ===================================================== */
 
 /* ---- 1. Custom Properties ---- */
@@ -1125,7 +1125,7 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-display); font-weight: 700; lin
 .shipping-info h4 { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; margin-bottom: 10px; }
 .shipping-info ul { display: flex; flex-direction: column; gap: 8px; padding-left: 4px; }
 .shipping-info li { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; padding-left: 16px; position: relative; }
-.shipping-info li::before { content: "??; position: absolute; left: 0; color: var(--primary-light); }
+.shipping-info li::before { content: "•"; position: absolute; left: 0; color: var(--primary-light); }
 
 /* ---- 20. Cart ---- */
 .cart-layout { display: grid; grid-template-columns: 1fr 360px; gap: 40px; align-items: start; }
