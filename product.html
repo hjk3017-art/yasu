@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>상품 상세 — YASU</title>
+  <meta name="description" content="YASU 상품 상세 페이지. 제품 정보, 리뷰, 관련 상품을 확인하세요." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="header-inner container">
+      <a href="index.html" class="logo">YASU</a>
+      <nav class="nav" id="nav">
+        <a href="index.html" class="nav-link">홈</a>
+        <a href="shop.html" class="nav-link active">쇼핑</a>
+        <a href="about.html" class="nav-link">브랜드 소개</a>
+        <a href="contact.html" class="nav-link">고객센터</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="searchToggle" aria-label="검색">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </button>
+        <a href="cart.html" class="icon-btn cart-btn" aria-label="장바구니">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-badge" id="cartCount">0</span>
+        </a>
+        <button class="hamburger" id="menuToggle" aria-label="메뉴">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="search-bar" id="searchBar">
+      <div class="container">
+        <input type="text" id="searchInput" class="search-input" placeholder="무엇을 찾고 계신가요?" />
+        <button class="search-close" id="searchClose" aria-label="닫기">✕</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- PRODUCT DETAIL -->
+  <section class="product-detail-section section" id="productDetail">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">홈</a>
+        <span>›</span>
+        <a href="shop.html">쇼핑</a>
+        <span>›</span>
+        <span id="productBreadcrumb">상품</span>
+      </div>
+
+      <div class="product-detail-layout" id="productDetailLayout">
+        <!-- JS 렌더링 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- TABS: Description / Reviews / Shipping -->
+  <section class="product-tabs-section section" id="productTabs">
+    <div class="container">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="description">상품 설명</button>
+        <button class="tab-btn" data-tab="reviews">리뷰 (<span id="reviewCount">0</span>)</button>
+        <button class="tab-btn" data-tab="shipping">배송 · 반품</button>
+      </div>
+      <div class="tab-content active" id="tab-description">
+        <div class="product-description" id="productDescription">
+          <p>상품 설명이 여기에 표시됩니다.</p>
+        </div>
+      </div>
+      <div class="tab-content" id="tab-reviews">
+        <div class="reviews-section" id="reviewsSection">
+          <div class="review-summary">
+            <div class="review-score">
+              <span class="score-number" id="avgScore">0.0</span>
+              <div class="stars" id="avgStars"></div>
+              <span class="review-total">(<span id="reviewTotal">0</span>개 리뷰)</span>
+            </div>
+          </div>
+          <div class="reviews-list" id="reviewsList">
+            <!-- JS 렌더링 -->
+          </div>
+          <!-- Write Review Form -->
+          <div class="write-review">
+            <h4>리뷰 작성</h4>
+            <form class="review-form" id="reviewForm">
+              <div class="star-rating" id="starRating">
+                <span data-val="5">★</span>
+                <span data-val="4">★</span>
+                <span data-val="3">★</span>
+                <span data-val="2">★</span>
+                <span data-val="1">★</span>
+              </div>
+              <input type="text" placeholder="닉네임" class="form-input" id="reviewName" required />
+              <textarea placeholder="리뷰를 작성해 주세요..." class="form-textarea" id="reviewText" rows="4" required></textarea>
+              <button type="submit" class="btn btn-primary">리뷰 등록</button>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="tab-content" id="tab-shipping">
+        <div class="shipping-info">
+          <h4>📦 배송 안내</h4>
+          <ul>
+            <li>주문 확인 후 1~3 영업일 내 발송</li>
+            <li>도서/산간 지역은 추가 배송비가 발생할 수 있습니다</li>
+          </ul>
+          <h4>🔄 교환 / 반품 안내</h4>
+          <ul>
+            <li>상품 수령 후 30일 이내 교환·반품 가능</li>
+            <li>단순 변심의 경우 왕복 배송비 고객 부담</li>
+            <li>상품 불량/오배송의 경우 전액 무료 처리</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RELATED PRODUCTS -->
+  <section class="section" id="relatedSection">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">관련 상품</span>
+        <h2 class="section-title">함께 보면 <span class="gradient-text">좋은 상품</span></h2>
+      </div>
+      <div class="products-grid" id="relatedGrid">
+        <!-- JS 렌더링 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo footer-logo">YASU</a>
+          <p class="footer-tagline">당신의 특별한 쇼핑 경험</p>
+        </div>
+        <div class="footer-col">
+          <h4>쇼핑</h4>
+          <ul>
+            <li><a href="shop.html">전체 상품</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>고객지원</h4>
+          <ul>
+            <li><a href="contact.html">1:1 문의</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 YASU. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/product.js"></script>
+</body>
+</html>
