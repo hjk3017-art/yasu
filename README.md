@@ -1,59 +1,56 @@
-# YASU — 자사몰 쇼핑몰
+# Checkit ???�사�??�핑�?
+?�리미엄 ?�크 ?�마???�사�??�핑�??�레?�워?�입?�다.
 
-프리미엄 다크 테마의 자사몰 소핑몰 프레임워크입니다.
-
-## 🗂️ 파일 구조
+## ?���??�일 구조
 
 ```
-yasu/
-├── index.html          ← 메인 홈페이지
-├── shop.html           ← 상품 목록 (필터/정렬 포함)
-├── product.html        ← 상품 상세 페이지
-├── cart.html           ← 장바구니
-├── about.html          ← 브랜드 소개
-├── css/
-│   └── style.css       ← 전체 스타일
-└── js/
-    ├── data.js         ← ⭐ 상품/카테고리 데이터 (여기서 편집!)
-    ├── cart.js         ← 장바구니 로직 + 공통 헤더
-    ├── main.js         ← 메인 페이지 스크립트
-    ├── shop.js         ← 쇼핑 페이지 스크립트
-    ├── product.js      ← 상품 상세 스크립트
-    └── cart-page.js    ← 장바구니 페이지 스크립트
+checkit/
+?��??� index.html          ??메인 ?�페?��?
+?��??� shop.html           ???�품 목록 (?�터/?�렬 ?�함)
+?��??� product.html        ???�품 ?�세 ?�이지
+?��??� cart.html           ???�바구니
+?��??� about.html          ??브랜???�개
+?��??� css/
+??  ?��??� style.css       ???�체 ?��????��??� js/
+    ?��??� data.js         ??�??�품/카테고리 ?�이??(?�기???�집!)
+    ?��??� cart.js         ???�바구니 로직 + 공통 ?�더
+    ?��??� main.js         ??메인 ?�이지 ?�크립트
+    ?��??� shop.js         ???�핑 ?�이지 ?�크립트
+    ?��??� product.js      ???�품 ?�세 ?�크립트
+    ?��??� cart-page.js    ???�바구니 ?�이지 ?�크립트
 ```
 
-## ✏️ 상품 추가하는 법
-
-`js/data.js` 파일에서 `PRODUCTS` 배열에 객체를 추가하세요:
+## ?�️ ?�품 추�??�는 �?
+`js/data.js` ?�일?�서 `PRODUCTS` 배열??객체�?추�??�세??
 
 ```js
 {
   id: 5,                      // 고유 번호
-  name: '상품 이름',
-  category: 'cat1',           // CATEGORIES의 id와 일치
+  name: '?�품 ?�름',
+  category: 'cat1',           // CATEGORIES??id?� ?�치
   categoryName: '카테고리1',
   price: 29900,
-  originalPrice: 39000,       // 할인 전 가격 (없으면 null)
-  description: '상품 설명...',
-  images: ['img/product1.jpg'], // 이미지 경로 배열
-  emoji: '📦',                // 이미지 없을 때 표시
+  originalPrice: 39000,       // ?�인 ??가�?(?�으�?null)
+  description: '?�품 ?�명...',
+  images: ['img/product1.jpg'], // ?��?지 경로 배열
+  emoji: '?��',                // ?��?지 ?�을 ???�시
   badge: 'new',               // 'new' | 'best' | 'sale' | null
   rating: 4.5,
   reviewCount: 0,
   reviews: [],
   stock: 100,
-  isFeatured: true,           // 메인 페이지 추천 표시 여부
-  isNew: true,                // 신상품 여부
+  isFeatured: true,           // 메인 ?�이지 추천 ?�시 ?��?
+  isNew: true,                // ?�상???��?
   options: {
-    색상: ['블랙', '화이트'], // 옵션 추가 (없으면 빈 객체)
+    ?�상: ['블랙', '?�이??], // ?�션 추�? (?�으�?�?객체)
   },
 }
 ```
 
-## 🎨 카테고리 추가/수정
+## ?�� 카테고리 추�?/?�정
 
-`js/data.js`의 `CATEGORIES` 배열을 수정하세요.
+`js/data.js`??`CATEGORIES` 배열???�정?�세??
 
-## 🚀 배포
+## ?? 배포
 
-GitHub Pages로 자동 배포됩니다: https://hjk3017-art.github.io/yasu/
+GitHub Pages�??�동 배포?�니?? https://hjk3017-art.github.io/checkit/

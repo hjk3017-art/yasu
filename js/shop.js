@@ -1,5 +1,5 @@
 /**
- * YASU - Shop Page Script
+ * Checkit - Shop Page Script
  */
 
 let currentPage = 1;
@@ -10,7 +10,7 @@ let maxPrice = 500000;
 let sortBy = 'default';
 let searchQuery = '';
 
-// â”€â”€â”€ URL Params â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ?€?€?€ URL Params ?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€
 function readUrlParams() {
   const params = new URLSearchParams(window.location.search);
   const cat = params.get('category');
@@ -26,7 +26,7 @@ function readUrlParams() {
   }
 }
 
-// â”€â”€â”€ Filter & Sort â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ?€?€?€ Filter & Sort ?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€
 function applyFilters() {
   filteredProducts = PRODUCTS.filter(p => {
     const matchCat = activeCategory === 'all' || p.category === activeCategory;
@@ -46,7 +46,7 @@ function applyFilters() {
   updateCount();
 }
 
-// â”€â”€â”€ Render â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ?€?€?€ Render ?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€
 function renderProducts() {
   const grid = document.getElementById('shopProductsGrid');
   const empty = document.getElementById('emptyState');
@@ -83,7 +83,7 @@ function createProductCard(product) {
   const priceHtml = product.originalPrice
     ? `<span class="product-price">${formatPrice(product.price)}</span>
        <span class="product-original-price">${formatPrice(product.originalPrice)}</span>
-       <span class="product-discount">${discount}%â†“</span>`
+       <span class="product-discount">${discount}%??/span>`
     : `<span class="product-price">${formatPrice(product.price)}</span>`;
   const imgHtml = product.images && product.images[0]
     ? `<img class="product-img" src="${product.images[0]}" alt="${product.name}" loading="lazy" />`
@@ -94,19 +94,19 @@ function createProductCard(product) {
       <div class="product-img-wrap">
         ${imgHtml}
         ${badgeHtml}
-        <button class="product-wishlist" data-id="${product.id}" aria-label="ì°œí•˜ê¸°">â™¡</button>
+        <button class="product-wishlist" data-id="${product.id}" aria-label="ì°œí•˜ê¸?>??/button>
       </div>
       <div class="product-info">
         <span class="product-category">${product.categoryName}</span>
         <h3 class="product-name">${product.name}</h3>
         <div class="product-rating">
-          <span class="stars-sm">${'â˜…'.repeat(Math.round(product.rating))}</span>
+          <span class="stars-sm">${'??.repeat(Math.round(product.rating))}</span>
           <span class="rating-count">(${product.reviewCount})</span>
         </div>
         <div class="product-price-row">${priceHtml}</div>
         <div class="product-actions">
-          <a href="product.html?id=${product.id}" class="btn btn-ghost btn-sm">ìƒì„¸ë³´ê¸°</a>
-          <button class="btn btn-primary btn-sm" onclick="addToCart(${product.id})">ë‹´ê¸°</button>
+          <a href="product.html?id=${product.id}" class="btn btn-ghost btn-sm">?ì„¸ë³´ê¸°</a>
+          <button class="btn btn-primary btn-sm" onclick="addToCart(${product.id})">?´ê¸°</button>
         </div>
       </div>
     </div>
@@ -115,7 +115,7 @@ function createProductCard(product) {
 
 function addToCart(id) {
   Cart.add(id, 1);
-  showToast('ğŸ›’ ì¥ë°”êµ¬ë‹ˆì— ë‹´ì•˜ìŠµë‹ˆë‹¤!');
+  showToast('?›’ ?¥ë°”êµ¬ë‹ˆ???´ì•˜?µë‹ˆ??');
 }
 
 function updateCount() {
@@ -123,7 +123,7 @@ function updateCount() {
   if (el) el.textContent = filteredProducts.length;
 }
 
-// â”€â”€â”€ Pagination â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ?€?€?€ Pagination ?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€
 function renderPagination() {
   const el = document.getElementById('pagination');
   if (!el) return;
@@ -144,7 +144,7 @@ function goPage(p) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// â”€â”€â”€ Category Filter Render â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ?€?€?€ Category Filter Render ?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€
 function renderCategoryFilters() {
   const el = document.getElementById('categoryFilters');
   if (!el) return;
@@ -165,7 +165,7 @@ function renderCategoryFilters() {
   });
 }
 
-// â”€â”€â”€ Init â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ?€?€?€ Init ?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€
 document.addEventListener('DOMContentLoaded', () => {
   readUrlParams();
 
@@ -178,7 +178,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (range) {
     range.addEventListener('input', () => {
       maxPrice = parseInt(range.value);
-      if (rangeVal) rangeVal.textContent = `â‚©${maxPrice.toLocaleString()} ì´í•˜`;
+      if (rangeVal) rangeVal.textContent = `??{maxPrice.toLocaleString()} ?´í•˜`;
       applyFilters();
     });
   }
@@ -202,7 +202,7 @@ document.addEventListener('DOMContentLoaded', () => {
       sortBy = 'default';
       searchQuery = '';
       if (range) { range.value = 500000; }
-      if (rangeVal) rangeVal.textContent = 'â‚©500,000 ì´í•˜';
+      if (rangeVal) rangeVal.textContent = '??00,000 ?´í•˜';
       if (sort) sort.value = 'default';
       renderCategoryFilters();
       applyFilters();
@@ -239,7 +239,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('click', e => {
     if (e.target.classList.contains('product-wishlist')) {
       e.target.classList.toggle('active');
-      e.target.textContent = e.target.classList.contains('active') ? 'â™¥' : 'â™¡';
+      e.target.textContent = e.target.classList.contains('active') ? '?? : '??;
     }
   });
 });

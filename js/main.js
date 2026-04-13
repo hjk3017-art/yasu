@@ -1,8 +1,8 @@
 /**
- * YASU - Main Page Script
+ * Checkit - Main Page Script
  */
 
-// â”€â”€â”€ Product Card HTML â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ?€?€?€ Product Card HTML ?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€
 function createProductCard(product) {
   const discount = getDiscountPercent(product.originalPrice, product.price);
   const badgeHtml = product.badge
@@ -15,7 +15,7 @@ function createProductCard(product) {
   const priceHtml = product.originalPrice
     ? `<span class="product-price">${formatPrice(product.price)}</span>
        <span class="product-original-price">${formatPrice(product.originalPrice)}</span>
-       <span class="product-discount">${discount}%â†“</span>`
+       <span class="product-discount">${discount}%??/span>`
     : `<span class="product-price">${formatPrice(product.price)}</span>`;
 
   const imgHtml = product.images && product.images[0]
@@ -27,19 +27,19 @@ function createProductCard(product) {
       <div class="product-img-wrap">
         ${imgHtml}
         ${badgeHtml}
-        <button class="product-wishlist" data-id="${product.id}" aria-label="ì°œí•˜ê¸°" title="ì°œí•˜ê¸°">â™¡</button>
+        <button class="product-wishlist" data-id="${product.id}" aria-label="ì°œí•˜ê¸? title="ì°œí•˜ê¸?>??/button>
       </div>
       <div class="product-info">
         <span class="product-category">${product.categoryName}</span>
         <h3 class="product-name">${product.name}</h3>
         <div class="product-rating">
-          <span class="stars-sm">${'â˜…'.repeat(Math.round(product.rating))}</span>
+          <span class="stars-sm">${'??.repeat(Math.round(product.rating))}</span>
           <span class="rating-count">(${product.reviewCount})</span>
         </div>
         <div class="product-price-row">${priceHtml}</div>
         <div class="product-actions">
-          <a href="product.html?id=${product.id}" class="btn btn-ghost btn-sm">ìƒì„¸ë³´ê¸°</a>
-          <button class="btn btn-primary btn-sm" onclick="addToCartFromCard(${product.id})">ë‹´ê¸°</button>
+          <a href="product.html?id=${product.id}" class="btn btn-ghost btn-sm">?ì„¸ë³´ê¸°</a>
+          <button class="btn btn-primary btn-sm" onclick="addToCartFromCard(${product.id})">?´ê¸°</button>
         </div>
       </div>
     </div>
@@ -48,21 +48,21 @@ function createProductCard(product) {
 
 function addToCartFromCard(id) {
   const ok = Cart.add(id, 1);
-  if (ok) showToast('ğŸ›’ ì¥ë°”êµ¬ë‹ˆì— ë‹´ì•˜ìŠµë‹ˆë‹¤!');
+  if (ok) showToast('?›’ ?¥ë°”êµ¬ë‹ˆ???´ì•˜?µë‹ˆ??');
 }
 
-// â”€â”€â”€ Category Card HTML â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ?€?€?€ Category Card HTML ?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€
 function createCategoryCard(cat) {
   return `
     <a href="shop.html?category=${cat.id}" class="category-card reveal">
       <div class="category-icon">${cat.icon}</div>
       <div class="category-name">${cat.name}</div>
-      <div class="category-count">${cat.count}ê°œ ìƒí’ˆ</div>
+      <div class="category-count">${cat.count}ê°??í’ˆ</div>
     </a>
   `;
 }
 
-// â”€â”€â”€ Particles â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ?€?€?€ Particles ?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€
 function initParticles() {
   const container = document.getElementById('particles');
   if (!container) return;
@@ -81,7 +81,7 @@ function initParticles() {
   }
 }
 
-// â”€â”€â”€ Main Init â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ?€?€?€ Main Init ?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€?€
 document.addEventListener('DOMContentLoaded', () => {
   initParticles();
 
@@ -97,7 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const products = getFeaturedProducts(4);
     featuredGrid.innerHTML = products.length
       ? products.map(createProductCard).join('')
-      : '<p style="color:var(--text-faint);text-align:center;padding:40px">ìƒí’ˆì„ ì¶”ê°€í•´ ì£¼ì„¸ìš”</p>';
+      : '<p style="color:var(--text-faint);text-align:center;padding:40px">?í’ˆ??ì¶”ê???ì£¼ì„¸??/p>';
   }
 
   // Render new arrivals
@@ -106,7 +106,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const products = getNewProducts(4);
     newGrid.innerHTML = products.length
       ? products.map(createProductCard).join('')
-      : '<p style="color:var(--text-faint);text-align:center;padding:40px">ì‹ ìƒí’ˆì„ ì¶”ê°€í•´ ì£¼ì„¸ìš”</p>';
+      : '<p style="color:var(--text-faint);text-align:center;padding:40px">? ìƒ?ˆì„ ì¶”ê???ì£¼ì„¸??/p>';
   }
 
   // Intersection Observer reveal (after dynamic render)
@@ -128,7 +128,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.target.classList.contains('product-wishlist')) {
       e.preventDefault();
       e.target.classList.toggle('active');
-      e.target.textContent = e.target.classList.contains('active') ? 'â™¥' : 'â™¡';
+      e.target.textContent = e.target.classList.contains('active') ? '?? : '??;
     }
   });
 });
